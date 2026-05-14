@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design graphique — une mémoire personnelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F0F0D;
+    --bg2: #161612;
+    --bg3: #1E1E19;
+    --ink: #E8E4DA;
+    --muted: #7A7668;
+    --faint: rgba(232,228,218,0.07);
+    --line: rgba(232,228,218,0.1);
+    --accent: #E8C547;
+    --accent2: #E85C3A;
+    --sans: 'Space Grotesk', sans-serif;
+    --serif: 'Libre Baskerville', serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 80px 48px 64px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-bg {
+    position: absolute;
+    top: 0; right: 0;
+    width: 320px; height: 320px;
+    opacity: .04;
+    font-family: var(--serif);
+    font-size: 320px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -.05em;
+  }
+
+  .header-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .header h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5.5vw, 68px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-intro {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.8;
+  }
+  .header-intro strong { color: var(--ink); font-weight: 500; }
+
+  /* NAV */
+  .nav-strip {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,15,13,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 48px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-inner {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    white-space: nowrap;
+  }
+  .nav-item {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 14px;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color .2s, border-color .2s;
+    flex-shrink: 0;
+  }
+  .nav-item:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px 120px;
+  }
+
+  /* ERA */
+  .era {
+    padding: 72px 0 64px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 52px;
+    align-items: start;
+  }
+
+  .era-sidebar {
+    position: sticky;
+    top: 50px;
+  }
+
+  .era-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .era-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .era-dates {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .era-keywords {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .kw {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .06em;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--faint);
+  }
+  .kw::before { content: '— '; opacity: .4; }
+
+  /* CONTENT */
+  .era-content h2 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .era-content h2 em { font-style: italic; color: var(--accent); }
+
+  .context {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--muted);
+    line-height: 1.7;
+    padding: 12px 16px;
+    border-left: 2px solid var(--accent2);
+    margin-bottom: 22px;
+    background: rgba(232,92,58,0.05);
+  }
+
+  .era-content p {
+    font-size: 15px;
+    margin-bottom: 16px;
+    color: #B8B2A6;
+    line-height: 1.82;
+  }
+  .era-content p:last-of-type { margin-bottom: 0; }
+  .era-content strong { font-weight: 500; color: var(--ink); }
+  .era-content em { font-style: italic; color: var(--ink); }
+
+  /* PULLQUOTE */
+  .pullquote {
+    font-family: var(--serif);
+    font-size: clamp(16px, 2vw, 21px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--accent);
+    padding: 20px 0 20px 24px;
+    border-left: 1px solid var(--accent);
+    margin: 24px 0;
+    opacity: .9;
+  }
+  .pullquote cite {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  /* TECH NOTE */
+  .technote {
+    background: var(--faint);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .technote strong { color: var(--ink); font-weight: 500; }
+  .tn-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  /* REFS */
+  .refs {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .refs-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .refs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .ref {
+    font-size: 12px;
+    font-family: var(--mono);
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--muted);
+    background: var(--faint);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color .15s, color .15s;
+    cursor: default;
+  }
+  .ref:hover { border-color: rgba(232,228,218,0.25); color: var(--ink); }
+  .ref-icon { font-size: 12px; }
+  .ref-type {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: rgba(122,118,104,0.6);
+    padding-left: 4px;
+    border-left: 1px solid var(--line);
+    margin-left: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 52px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-text {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .footer-text strong { color: var(--accent); font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; display: block; margin-top: 8px; }
+  .footer-sign {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(122,118,104,0.5);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header, main, footer { padding-left: 20px; padding-right: 20px; }
+    .header { padding-top: 48px; }
+    .era { grid-template-columns: 1fr; gap: 20px; padding: 48px 0 40px; }
+    .era-sidebar { position: static; }
+    .nav-strip { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-bg">G</div>
+  <p class="header-label">Notes personnelles · 2025</p>
+  <h1>Histoire du<br><em>design graphique</em><br>— une mémoire</h1>
+  <p class="header-intro">
+    Ce document va du début du XXe siècle à aujourd'hui. L'idée n'est pas l'exhaustivité mais les <strong>connexions</strong> — comprendre pourquoi chaque courant répond au précédent, quelles tensions le traversent, et quels objets/noms connaître pour avoir les bons réflexes culturels. Le design graphique n'existe pas dans le vide : il parle toujours d'une époque.
+  </p>
+</header>
+
+<nav class="nav-strip">
+  <div class="nav-inner">
+    <a class="nav-item" href="#pionnier">Pionniers</a>
+    <a class="nav-item" href="#constructivisme">Constructivisme</a>
+    <a class="nav-item" href="#bauhaus">Bauhaus</a>
+    <a class="nav-item" href="#swiss">Style suisse</a>
+    <a class="nav-item" href="#psyche">Psychédélique</a>
+    <a class="nav-item" href="#punk">Punk / DIY</a>
+    <a class="nav-item" href="#postmoderne">Post-moderne</a>
+    <a class="nav-item" href="#digital">Ère digitale</a>
+    <a class="nav-item" href="#branding">Branding</a>
+    <a class="nav-item" href="#contemporain">Aujourd'hui</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 PIONNIERS -->
+  <section class="era" id="pionnier">
+    <div class="era-sidebar">
+      <div class="era-num">01 / 10</div>
+      <span class="era-tag" style="background:#C9A227">Pionniers</span>
+      <span class="era-dates">1880 – 1920<br>Arts industriels</span>
+      <div class="era-keywords">
+        <span class="kw">affiche lithographique</span>
+        <span class="kw">chromolithographie</span>
+        <span class="kw">lettrage à la main</span>
+        <span class="kw">Arts & Crafts</span>
+        <span class="kw">Art Nouveau typo</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>Les <em>pionniers</em><br>de l'affiche</h2>
+      <div class="context">Contexte : l'imprimerie industrielle rend possible la reproduction en couleur à grande échelle. Les villes se couvrent d'affiches. C'est le premier média de masse visuel — et personne ne sait encore vraiment comment s'en servir.</div>
+      <p>Le design graphique en tant que discipline n'existe pas encore — le terme lui-même n'apparaîtra qu'en 1922 sous la plume de William Addison Dwiggins. Mais la pratique, elle, explose dans la seconde moitié du XIXe siècle avec la <strong>chromolithographie</strong> : la capacité d'imprimer des images en plusieurs couleurs à des milliers d'exemplaires. Pour la première fois, la communication visuelle de masse devient possible.</p>
+      <p><strong>Jules Chéret</strong> est le père de l'affiche moderne. Il invente un langage visuel pour la publicité parisienne : figures gaies, couleurs vives, texte et image fondus en un seul objet. Ses affiches pour le Moulin Rouge ou les bals populaires sont belles en elles-mêmes, pas seulement utilitaires — c'est nouveau. <strong>Toulouse-Lautrec</strong> va plus loin en 1891 avec ses affiches pour le Moulin Rouge : aplats de couleur, lignes noires, influence japonaise évidente. Ce sont des œuvres d'art qui servent de publicité, pas des publicités qui cherchent à être de l'art.</p>
+      <p>En Angleterre, le mouvement <strong>Arts & Crafts</strong> de William Morris pousse à réhabiliter la typographie comme artisanat. Sa Kelmscott Press (1891) redécouvre les polices de caractères du XVe siècle et produit des livres traités comme des objets d'art total — bordures ornementées, typographie choisie, mise en page pensée page par page. C'est l'opposé exact de la presse industrielle, et c'est fondateur : l'idée que <strong>la mise en forme est porteuse de sens</strong>, que le contenant n'est pas neutre.</p>
+      <div class="technote">
+        <p class="tn-label">Note typographique</p>
+        <strong>La lithographie</strong> permettait de dessiner directement sur la pierre calcaire et d'imprimer l'image. Le lettrage était dessiné à la main par des artistes-graveurs — ce qui explique pourquoi l'Art Nouveau typographique est si organique et si difficile à reproduire numériquement. Chaque affiche était une pièce unique de dessin industriel.
+      </div>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Jules Chéret<span class="ref-type">affichiste</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Toulouse-Lautrec<span class="ref-type">peintre / affichiste</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Alphonse Mucha<span class="ref-type">affichiste tchèque</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>William Morris / Kelmscott Press<span class="ref-type">éditeur / designer</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Affiche Moulin Rouge — Toulouse-Lautrec, 1891<span class="ref-type">œuvre</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Affiches Mucha pour Sarah Bernhardt<span class="ref-type">œuvre</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Kelmscott Press — collections numérisées<span class="ref-type">ressource</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CONSTRUCTIVISME -->
+  <section class="era" id="constructivisme">
+    <div class="era-sidebar">
+      <div class="era-num">02 / 10</div>
+      <span class="era-tag" style="background:#CC3B2A">Constructivisme</span>
+      <span class="era-dates">1917 – 1935<br>Russie / Europe Est</span>
+      <div class="era-keywords">
+        <span class="kw">rouge & noir</span>
+        <span class="kw">diagonale</span>
+        <span class="kw">photomontage</span>
+        <span class="kw">propagande</span>
+        <span class="kw">sans-serif</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2><em>Constructivisme</em><br>russe</h2>
+      <div class="context">Contexte : Révolution bolchévique de 1917. L'art doit servir la révolution. Les artistes russes rejettent l'art bourgeois "pour l'art" et veulent construire un langage visuel pour le peuple, la production, la modernité industrielle.</div>
+      <p>Le Constructivisme russe est peut-être le courant le plus cité, le plus copié, et le moins compris du design graphique. Son vocabulaire est tellement fort — <strong>rouge et noir, diagonales, typographie en blocs, photomontage</strong> — qu'il a été pillé par la publicité pendant un siècle. Mais à l'origine, c'est une utopie : faire du design une arme politique au service de l'émancipation.</p>
+      <p><strong>El Lissitzky</strong> est le génie du mouvement. Ses "Proun" — compositions abstraites entre peinture et architecture — introduisent une spatialité nouvelle dans la surface plane. Ses affiches (notamment "Battez les Blancs avec le coin rouge", 1919) sont d'une économie radicale : deux formes, deux couleurs, une dynamique. Rien de superflu. <strong>Alexander Rodchenko</strong> invente le photomontage constructiviste et crée les affiches pour les éditions d'État avec une sophistication graphique stupéfiante pour l'époque.</p>
+      <p>Ce qui rend ce courant fondateur en design graphique, c'est l'idée que <strong>la mise en page elle-même est rhétorique</strong>. La diagonale crée l'urgence. Le contraste rouge/noir crée la tension. Le grand corps de texte dit l'importance. Tout est calculé pour produire un effet — pas pour être beau. C'est le premier design graphique vraiment systématique dans sa pensée.</p>
+      <div class="pullquote">
+        "L'art n'est pas un miroir pour refléter le monde, mais un marteau pour le forger."
+        <cite>— Vladimir Maïakovski (poète du mouvement)</cite>
+      </div>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>El Lissitzky<span class="ref-type">designer / artiste</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Alexander Rodchenko<span class="ref-type">designer / photographe</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Gustav Klutsis<span class="ref-type">affichiste</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Varvara Stepanova<span class="ref-type">designer textile / graphique</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>"Battez les Blancs avec le coin rouge" — Lissitzky<span class="ref-type">affiche</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Affiches Rodchenko pour Redbookshop<span class="ref-type">affiche</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Revue LEF (1923–1929) — archivée en ligne<span class="ref-type">ressource</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 BAUHAUS -->
+  <section class="era" id="bauhaus">
+    <div class="era-sidebar">
+      <div class="era-num">03 / 10</div>
+      <span class="era-tag" style="background:#1A5C8A">Bauhaus</span>
+      <span class="era-dates">1919 – 1933<br>Allemagne</span>
+      <div class="era-keywords">
+        <span class="kw">typographie fonctionnelle</span>
+        <span class="kw">grille</span>
+        <span class="kw">sans-serif</span>
+        <span class="kw">Universal typeface</span>
+        <span class="kw">phototypo</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>Bauhaus<br>&amp; <em>Nouvelle Typographie</em></h2>
+      <div class="context">Contexte : République de Weimar, hyperinflation, montée du nazisme. Le Bauhaus est une école qui cherche à réconcilier art, artisanat et industrie — et à former des designers pour la production de masse.</div>
+      <p>En design graphique, le Bauhaus signifie surtout <strong>Herbert Bayer</strong> et <strong>László Moholy-Nagy</strong>. Bayer dirige l'atelier typographique et développe une vision radicale : la typographie doit être fonctionnelle avant d'être expressive. Il crée l'"Universal" en 1925 — une police de caractères sans majuscules, sans empattements, réduite à sa géométrie essentielle. L'idée : une seule forme par son, pas de doublon majuscule/minuscule. Jamais adoptée massivement, mais symboliquement puissante.</p>
+      <p>Moholy-Nagy publie en 1923 "Typofoto" — le concept que texte et photographie doivent être pensés ensemble comme un seul langage visuel. C'est la naissance du design éditorial tel qu'on le comprend aujourd'hui. Ses mises en page utilisent la grille, les contrastes d'échelle, la photographie intégrée au texte. Les magazines modernes en sont les héritiers directs.</p>
+      <p>En parallèle, <strong>Jan Tschichold</strong> publie en 1928 "Die Neue Typographie" — le livre qui codifie tout : usage exclusif des sans-serif, asymétrie de la mise en page (contre le classicisme centré), standardisation des formats papier (c'est lui qui définit les normes DIN A4). Tschichold sera plus tard considéré comme trop dogmatique — il se retournera lui-même contre ses propres théories — mais son influence sur le design des années 50–70 est totale.</p>
+      <div class="technote">
+        <p class="tn-label">Note de typographe</p>
+        <strong>Le refus de l'empattement</strong> (serif) par le Bauhaus n'est pas esthétique — c'est idéologique. L'empattement vient de la gravure sur pierre romaine, symbole de l'autorité classique. Le sans-serif est "neutre", "moderne", "universel". Ce débat — serif vs sans-serif, tradition vs modernité — traverse tout le XXe siècle et se rejoue chaque décennie dans de nouveaux termes.
+      </div>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Herbert Bayer<span class="ref-type">designer / typographe</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>László Moholy-Nagy<span class="ref-type">designer / théoricien</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Jan Tschichold<span class="ref-type">typographe</span></span>
+          <span class="ref"><span class="ref-icon">🔤</span>Universal Typeface — Herbert Bayer, 1925<span class="ref-type">police</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Die Neue Typographie — Tschichold, 1928<span class="ref-type">lecture fondatrice</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Vision in Motion — Moholy-Nagy<span class="ref-type">lecture</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 STYLE SUISSE -->
+  <section class="era" id="swiss">
+    <div class="era-sidebar">
+      <div class="era-num">04 / 10</div>
+      <span class="era-tag" style="background:#2E6B4F">Style suisse</span>
+      <span class="era-dates">1950 – 1970<br>Suisse / monde entier</span>
+      <div class="era-keywords">
+        <span class="kw">grille modulaire</span>
+        <span class="kw">Helvetica</span>
+        <span class="kw">objectivité</span>
+        <span class="kw">ragged right</span>
+        <span class="kw">photo > illustration</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>Style typographique<br><em>international</em></h2>
+      <div class="context">Contexte : après-guerre, reconstruction européenne, essor des multinationales. Les entreprises ont besoin d'une communication visuelle cohérente, neutre, reproductible dans toutes les cultures. La Suisse neutre fournit l'esthétique.</div>
+      <p>Le Style typographique international — souvent appelé "Style suisse" — est le courant le plus influent de l'histoire du design graphique. Il naît dans les écoles de Zurich et Bâle dans les années 40–50, porté par des enseignants comme <strong>Ernst Keller</strong>, <strong>Armin Hofmann</strong> et <strong>Josef Müller-Brockmann</strong>. Son principe central : <strong>la clarté avant tout</strong>. L'information doit être transmise sans ambiguïté, sans ornement, sans projection émotionnelle de la part du designer.</p>
+      <p>La grande invention est la <strong>grille modulaire</strong> — un système de colonnes et de lignes de base qui organise tous les éléments d'une page. Müller-Brockmann publie en 1961 "Grid Systems in Graphic Design", le livre de référence absolu sur le sujet. La grille n'est pas une contrainte esthétique : c'est un outil intellectuel, une façon de penser le rapport entre le contenu et l'espace.</p>
+      <p>En 1957 naît <strong>Helvetica</strong> — dessinée par Max Miedinger à Zurich. Neutre, lisible, adaptable à tout contexte, elle deviendra la police la plus utilisée au monde pendant 30 ans. IBM, American Airlines, NASA, le métro de New York : tout passe en Helvetica. C'est le triomphe de l'idée moderniste que le design peut être universel. Et c'est aussi ce qui finira par agacer une génération entière — trop propre, trop neutre, trop corporate.</p>
+      <div class="pullquote">
+        "La grille est une aide, non une garantie. Elle permet de nombreuses solutions possibles, et sa tâche est d'aider le designer à trouver la solution la plus appropriée."
+        <cite>— Josef Müller-Brockmann</cite>
+      </div>
+      <div class="technote">
+        <p class="tn-label">Note de praticien</p>
+        Müller-Brockmann et ses affiches pour l'Orchestre de la Tonhalle de Zurich (1950–1972) sont le sommet de ce courant. Regarde-les attentivement : formes géométriques pures, typographie Akzidenz-Grotesk ou Helvetica, composition millimétrée. Ce sont des affiches de concert qui ne montrent ni musiciens ni instruments — juste de la géométrie. Et ça parle parfaitement de la musique.
+      </div>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Josef Müller-Brockmann<span class="ref-type">designer / théoricien</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Armin Hofmann<span class="ref-type">designer / pédagogue</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Max Miedinger<span class="ref-type">dessinateur de caractères</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Emil Ruder<span class="ref-type">typographe / pédagogue</span></span>
+          <span class="ref"><span class="ref-icon">🔤</span>Helvetica — Miedinger, 1957<span class="ref-type">police</span></span>
+          <span class="ref"><span class="ref-icon">🔤</span>Akzidenz-Grotesk — 1898, Berthold<span class="ref-type">police fondatrice</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Affiches Tonhalle — Müller-Brockmann<span class="ref-type">œuvre</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Grid Systems in Graphic Design — MBM<span class="ref-type">lecture essentielle</span></span>
+          <span class="ref"><span class="ref-icon">🎬</span>Helvetica (doc) — Gary Hustwit, 2007<span class="ref-type">documentaire</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PSYCHÉDÉLIQUE -->
+  <section class="era" id="psyche">
+    <div class="era-sidebar">
+      <div class="era-num">05 / 10</div>
+      <span class="era-tag" style="background:#7B3AAE">Psychédélique</span>
+      <span class="era-dates">1965 – 1972<br>San Francisco</span>
+      <div class="era-keywords">
+        <span class="kw">illisibilité volontaire</span>
+        <span class="kw">couleurs acides</span>
+        <span class="kw">lettre courbe</span>
+        <span class="kw">Art Nouveau revival</span>
+        <span class="kw">contre-culture</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2><em>Psychédélique</em><br>&amp; contre-culture</h2>
+      <div class="context">Contexte : Vietnam, droits civiques, LSD, rock. Une génération entière refuse les valeurs de ses parents — y compris leur esthétique propre et corporative. Contre le Style suisse, ils inventent son antithèse exacte.</div>
+      <p>Si le Style suisse était la lisibilité, l'ordre, la neutralité — le mouvement psychédélique est son négatif photographique. Typographie qui s'enroule sur elle-même jusqu'à l'illisibilité, couleurs qui vibrent en se juxtaposant (violet sur orange, vert sur rouge), compositions surchargées, références à l'Art Nouveau et aux affiches victoriennes. C'est volontairement anti-professionnel — un geste de refus autant qu'une esthétique.</p>
+      <p><strong>Wes Wilson</strong>, <strong>Victor Moscoso</strong> et <strong>Rick Griffin</strong> sont les grands noms des affiches de concerts de San Francisco (Fillmore, Avalon Ballroom). Moscoso, élève d'Armin Hofmann à Bâle, est particulièrement intéressant : il <em>connaît</em> les règles du Style suisse et choisit délibérément de les violer toutes. Ses affiches utilisent les théories de simultanéité des couleurs de Josef Albers à rebours — pour créer de la vibration optique plutôt que de l'harmonie.</p>
+      <p>Ce moment est important pour une raison moins visible : il établit l'idée que <strong>l'illisibilité peut être un message</strong>. Si tu ne peux pas lire l'affiche d'un concert de Grateful Dead sans faire un effort, ce n'est pas un échec de design — c'est une invitation à entrer dans un autre état de perception. Le design peut être une expérience plutôt qu'une information.</p>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Victor Moscoso<span class="ref-type">affichiste</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Wes Wilson<span class="ref-type">affichiste</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Rick Griffin<span class="ref-type">dessinateur / affichiste</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Affiches Fillmore Auditorium — collection<span class="ref-type">œuvres</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Interaction of Color — Josef Albers<span class="ref-type">théorie couleur</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 PUNK / DIY -->
+  <section class="era" id="punk">
+    <div class="era-sidebar">
+      <div class="era-num">06 / 10</div>
+      <span class="era-tag" style="background:#2A2A28; border: 1px solid #E8E4DA">Punk / DIY</span>
+      <span class="era-dates">1975 – 1985<br>Londres / NYC</span>
+      <div class="era-keywords">
+        <span class="kw">photocopie</span>
+        <span class="kw">collage cut-up</span>
+        <span class="kw">ransom note</span>
+        <span class="kw">fanzine</span>
+        <span class="kw">brutalité volontaire</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>Punk &amp;<br><em>graphisme DIY</em></h2>
+      <div class="context">Contexte : crise économique en Grande-Bretagne, chômage de masse, fin des utopies des années 60. Les jeunes n'ont pas de budget, pas d'accès aux imprimeries offset — mais ils ont des ciseaux, de la colle et une photocopieuse.</div>
+      <p>Le graphisme punk naît d'une contrainte économique et la transforme en esthétique. Pas d'argent pour un imprimeur ? Colle et photocopie. Pas de typographe ? Découpe des lettres dans des magazines et recolle-les. Pas de studio photo ? Polaroid ou photo grain. <strong>Jamie Reid</strong>, graphiste attitré des Sex Pistols, invente l'identité visuelle du punk : lettres découpées dans des journaux comme une lettre de rançon, collages agressifs, noir et blanc saturé parfois rehaussé d'une couleur acide.</p>
+      <p>Le fanzine est le format de prédilection : une feuille A4 pliée, photocopiée à 50 exemplaires, distribuée à la main aux concerts. C'est la démocratisation totale de l'édition — n'importe qui peut produire et diffuser. Cette idée de <strong>l'autoédition comme acte politique</strong> sera ressuscitée 30 ans plus tard par les blogs, puis par Instagram.</p>
+      <p>L'héritage graphique est plus profond qu'il n'y paraît. La "brutalité volontaire" du punk — textes trop serrés, photos mal cadrées, éléments qui se chevauchent — sera réinterprétée dans les années 90 par David Carson et toute la scène grunge. Et aujourd'hui le design "raw" ou "lo-fi" qui domine certains univers créatifs est directement l'enfant de cette tradition.</p>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Jamie Reid — Sex Pistols<span class="ref-type">designer</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Barney Bubbles<span class="ref-type">designer / musicien</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Neville Brody (transition punk/new wave)<span class="ref-type">designer</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>God Save the Queen — Jamie Reid, 1977<span class="ref-type">affiche culte</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Fanzines — collection MoMA<span class="ref-type">ressource</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 POSTMODERNE -->
+  <section class="era" id="postmoderne">
+    <div class="era-sidebar">
+      <div class="era-num">07 / 10</div>
+      <span class="era-tag" style="background:#B84080">Post-moderne</span>
+      <span class="era-dates">1980 – 1995<br>New Wave / Grunge</span>
+      <div class="era-keywords">
+        <span class="kw">déconstruction typo</span>
+        <span class="kw">layers</span>
+        <span class="kw">Cranbrook</span>
+        <span class="kw">David Carson</span>
+        <span class="kw">ambiguïté</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>Post-modernisme<br>&amp; <em>New Wave</em></h2>
+      <div class="context">Contexte : l'ère Reagan/Thatcher, MTV, le début des ordinateurs personnels. Une génération de designers scolarisés dans la théorie (Derrida, Barthes, Foucault) applique la déconstruction philosophique à la typographie.</div>
+      <p>Le mouvement démarre à <strong>Cranbrook Academy of Art</strong> dans le Michigan, sous la direction de Katherine et Michael McCoy. Leurs étudiants appliquent les théories poststructuralistes au design : si le sens est instable, le design peut l'être aussi. Les mises en page deviennent des <strong>terrains de tension</strong> — textes en couches qui se lisent simultanément, images fragmentées, typographies multiples qui entrent en conflit.</p>
+      <p>En Suisse, <strong>Wolfgang Weingart</strong> est le premier à briser de l'intérieur les règles du Style suisse. Élève de Ruder à Bâle, il enseigne à son tour mais encourage ses étudiants à pousser la grille jusqu'à ce qu'elle se brise. Ses compositions des années 70 préfigurent toute la New Wave : superpositions, espacement lettres extrême, lignes diagonales qui traversent les grilles. <strong>April Greiman</strong>, son étudiante américaine, importe ces idées aux États-Unis et les fusionne avec les premières images numériques (Macintosh, 1984).</p>
+      <p>Le paroxysme arrive avec <strong>David Carson</strong> dans les années 90. Directeur artistique de Ray Gun Magazine, il pousse la déconstruction typographique à son extrême : texte coupé en milieu de mot à la fin de colonne, corps de texte en Dingbats illisible, photos sur-exposées, colonnes qui se chevauchent. Une fois il met une interview qu'il trouve ennuyeuse entièrement en Zapf Dingbats — illisible de bout en bout. La légende dit que personne ne s'en est rendu compte.</p>
+      <div class="pullquote">
+        "Ne confondez pas lisibilité et communication."
+        <cite>— David Carson</cite>
+      </div>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Wolfgang Weingart<span class="ref-type">designer / pédagogue</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>April Greiman<span class="ref-type">designer américaine</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>David Carson<span class="ref-type">directeur artistique</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Ed Fella<span class="ref-type">designer / typographe</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Ray Gun Magazine — 1992–2000<span class="ref-type">publication culte</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>The End of Print — David Carson<span class="ref-type">monographie</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Cranbrook Design: The New Discourse<span class="ref-type">livre</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ÈRE DIGITALE -->
+  <section class="era" id="digital">
+    <div class="era-sidebar">
+      <div class="era-num">08 / 10</div>
+      <span class="era-tag" style="background:#1A6B8A">Ère digitale</span>
+      <span class="era-dates">1984 – 2005<br>Mac & Web</span>
+      <div class="era-keywords">
+        <span class="kw">Macintosh</span>
+        <span class="kw">desktop publishing</span>
+        <span class="kw">bitmap fonts</span>
+        <span class="kw">web design</span>
+        <span class="kw">Flash</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>La révolution<br><em>numérique</em></h2>
+      <div class="context">Contexte : le Macintosh (1984) met un studio graphique dans une boîte de 10 kg. PageMaker en 1985 invente le "desktop publishing". Soudain, n'importe qui peut faire de la mise en page — et les professionnels perdent leur monopole technique.</div>
+      <p>L'arrivée du Mac est le plus grand bouleversement de l'histoire du design graphique depuis l'imprimerie. En deux ans, la chaîne graphique entière est transformée : fin des photocomposeuses, fin des clicheurs, fin des séparations couleur manuelles. Le designer peut tout faire depuis son bureau. C'est extraordinaire et catastrophique à la fois : une explosion de liberté créative accompagnée d'une explosion de productions hidéuses.</p>
+      <p>Les premiers designers sur Mac doivent travailler avec des polices bitmap à basse résolution — pixels visibles, angles en escalier. <strong>Zuzana Licko</strong> est la première à voir non pas une limitation mais une esthétique : elle fonde <strong>Emigre Magazine</strong> en 1984 et dessine des polices spécifiquement conçues pour le bitmap. Oakland, Matriz, Lunatix — ces fontes invendables à l'époque sont aujourd'hui des objets de culte. Son mari <strong>Rudy VanderLans</strong> dirige le magazine, qui devient la publication de référence du design expérimental américain des années 80–90.</p>
+      <p>Puis vient le Web. Entre 1995 et 2000, une génération apprend à designer pour un medium avec des contraintes absurdes : 640 pixels de large, 216 "web-safe colors", typographie réduite à Times et Arial. <strong>Flash</strong> (1996) est une bouffée d'oxygène : soudain on peut faire des animations, des interfaces non-rectilignes, du son. Toute une scène de web design expérimental explose — et s'évapore en 2010 quand Apple tue Flash sur iPhone.</p>
+      <div class="technote">
+        <p class="tn-label">Jalons à connaître</p>
+        <strong>1984</strong> — Macintosh. <strong>1985</strong> — PageMaker, premier logiciel de DTP. <strong>1987</strong> — Adobe Illustrator. <strong>1990</strong> — Photoshop 1.0. <strong>1993</strong> — Mosaic, premier navigateur graphique. <strong>1996</strong> — Flash 1.0. <strong>2003</strong> — Safari, début du HTML/CSS moderne. Chaque outil change ce que les designers peuvent imaginer.
+      </div>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Zuzana Licko<span class="ref-type">type designer</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Rudy VanderLans<span class="ref-type">designer / éditeur</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Susan Kare — icônes Mac originales<span class="ref-type">designer</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Emigre Magazine — 1984–2005<span class="ref-type">publication culte</span></span>
+          <span class="ref"><span class="ref-icon">🔤</span>Oakland, Matrix — Licko<span class="ref-type">polices</span></span>
+          <span class="ref"><span class="ref-icon">🎬</span>Objectified (doc) — Gary Hustwit, 2009<span class="ref-type">documentaire</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 BRANDING MODERNISTE -->
+  <section class="era" id="branding">
+    <div class="era-sidebar">
+      <div class="era-num">09 / 10</div>
+      <span class="era-tag" style="background:#2E5C2E">Corporate ID</span>
+      <span class="era-dates">1950 – aujourd'hui<br>Identité visuelle</span>
+      <div class="era-keywords">
+        <span class="kw">logo systémique</span>
+        <span class="kw">charte graphique</span>
+        <span class="kw">Pentagram</span>
+        <span class="kw">Rand / Bass</span>
+        <span class="kw">brand language</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>Design d'identité<br>&amp; <em>branding</em></h2>
+      <div class="context">Contexte : l'essor des multinationales dans les années 50 crée un besoin nouveau — comment rendre une entreprise reconnaissable partout dans le monde, dans toutes les langues, sur tous les supports ? Le logo systémique est la réponse.</div>
+      <p>Le design d'identité corporate est un courant transversal, pas une époque. Mais il a ses héros et ses moments fondateurs. <strong>Paul Rand</strong> est le premier à formuler clairement ce qu'est un logo : pas une illustration, pas un monogramme décoratif, mais une <strong>forme mémorable, reproductible, scalable</strong>. Son logo IBM (1956, revisité 1972 avec les rayures), son logo ABC, son logo UPS — ce sont des objets de design pur qui fonctionnent à 5mm comme à 5 mètres.</p>
+      <p><strong>Saul Bass</strong> travaille dans un registre voisin mais différent : il conçoit des génériques de films (Vertigo, Anatomy of a Murder, Psycho pour Hitchcock) comme des identités visuelles — une figure simple, un découpage de papier, une typographie affirmée. Son logo AT&T (1984), son logo United Airlines, sa mise en scène du titre d'un film : tout obéit à la même économie de moyens. Un Bass se reconnaît en une seconde.</p>
+      <p><strong>Pentagram</strong>, fondé à Londres en 1972, invente le modèle du cabinet de design pluridisciplinaire en partenariat. Paula Scher (typographie audacieuse, affiches théâtrales pour le Public Theater à New York), Michael Bierut (identités institutionnelles), Angus Hyland — chaque associé a une voix forte. Le Public Theater de Scher est peut-être l'exemple le plus cité de l'usage de la typographie comme seul élément visuel : tout en Caslon condensé, corps massif, composition qui occupe la surface entière. Aucune image. Juste du texte qui crie.</p>
+      <div class="pullquote">
+        "Un logo ne vaut pas grand-chose à sa création. Sa valeur vient du temps, du travail et des associations qu'on lui donne."
+        <cite>— Paul Rand</cite>
+      </div>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Paul Rand<span class="ref-type">designer</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Saul Bass<span class="ref-type">designer / cinéaste</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Paula Scher — Pentagram<span class="ref-type">designer</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Massimo Vignelli<span class="ref-type">designer italien</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Logo IBM rayures — Rand, 1972<span class="ref-type">identité</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Affiches Public Theater — Paula Scher<span class="ref-type">œuvre</span></span>
+          <span class="ref"><span class="ref-icon">🖼</span>Génériques Saul Bass — Vertigo, Psycho<span class="ref-type">œuvre</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>A Designer's Art — Paul Rand<span class="ref-type">lecture</span></span>
+          <span class="ref"><span class="ref-icon">🎬</span>Abstract (série Netflix) — épisode Paula Scher<span class="ref-type">documentaire</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 CONTEMPORAIN -->
+  <section class="era" id="contemporain">
+    <div class="era-sidebar">
+      <div class="era-num">10 / 10</div>
+      <span class="era-tag" style="background:#E8C547; color: #0F0F0D">Aujourd'hui</span>
+      <span class="era-dates">2005 – présent<br>Post-digital</span>
+      <div class="era-keywords">
+        <span class="kw">variable fonts</span>
+        <span class="kw">motion identity</span>
+        <span class="kw">design systems</span>
+        <span class="kw">lo-fi revival</span>
+        <span class="kw">IA générative</span>
+      </div>
+    </div>
+    <div class="era-content">
+      <h2>Le design graphique<br><em>post-digital</em></h2>
+      <div class="context">Contexte : smartphone, réseaux sociaux, vidéo omniprésente, IA générative. Le logo statique sur papier glacé n'est plus le centre de gravité du design. L'identité doit vivre sur 50 formats simultanément, en 4K, en movement, en dark mode.</div>
+      <p>Le grand déplacement des années 2010 : <strong>l'identité devient dynamique</strong>. Le logo fixe cède la place au "brand in motion" — une marque qui se transforme, s'anime, s'adapte à son contexte tout en restant reconnaissable. La refonte de l'identité MIT Media Lab par Pentagram (2011), le logo Google qui se dessine lettre par lettre, l'identité Spotify qui génère des visuels à partir des données d'écoute : le système de design remplace la charte graphique statique.</p>
+      <p>La typographie connaît une renaissance. Les <strong>variable fonts</strong> (2016) permettent à une seule police de couvrir un spectre infini de graisse, largeur, optique — le design typographique retrouve une fluidité que le numérique lui avait enlevée. Des fonderies comme <strong>Dinamo</strong>, <strong>Colophon</strong>, <strong>Commercial Type</strong>, <strong>Klim Type Foundry</strong> produisent des polices qui sont de véritables objets culturels, pas juste des outils. La typographie redevient un marqueur d'identité fort.</p>
+      <p>En réaction à des années de flat design policé, une esthétique <strong>"brutale" ou "anti-design"</strong> s'impose dans certains secteurs (mode, art, culture) : Helvetica Black mal géré, composition "laide" volontaire, photos non retouchées, erreurs assumées. C'est le punk des années 2020 — un refus du lisse, du UX-optimisé, du scroll-friendly. Des studios comme <strong>Metahaven</strong> ou <strong>2×4</strong> poussent cette direction dans le champ institutionnel.</p>
+      <p>L'<strong>IA générative</strong> (Midjourney, DALL·E, Stable Diffusion) depuis 2022 repose la question fondamentale du rôle du designer graphique. Pas différemment de ce que le Mac posait en 1984 — mais plus vite, plus fort. La réponse qui émerge chez les meilleurs praticiens : l'IA est un outil de génération, le designer apporte le jugement, la direction, la cohérence culturelle. Le brief, la curation, le sens : ça ne s'automatise pas encore.</p>
+      <div class="refs">
+        <p class="refs-label">Références</p>
+        <div class="refs-list">
+          <span class="ref"><span class="ref-icon">👤</span>Experimental Jetset (studio NL)<span class="ref-type">studio</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Metahaven<span class="ref-type">studio / artistes</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Bureau Borsche (Munich)<span class="ref-type">studio</span></span>
+          <span class="ref"><span class="ref-icon">👤</span>Astrid Stavro / Atlas (Espagne)<span class="ref-type">studio</span></span>
+          <span class="ref"><span class="ref-icon">🔤</span>Dinamo Type Foundry<span class="ref-type">fonderie</span></span>
+          <span class="ref"><span class="ref-icon">🔤</span>Klim Type Foundry<span class="ref-type">fonderie</span></span>
+          <span class="ref"><span class="ref-icon">🔤</span>Commercial Type<span class="ref-type">fonderie</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>It's Nice That — itsnicetat.com<span class="ref-type">média</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Eye Magazine<span class="ref-type">magazine critique</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Fonts In Use — fontsinuse.com<span class="ref-type">ressource typo</span></span>
+          <span class="ref"><span class="ref-icon">📖</span>Are.na — are.na<span class="ref-type">plateforme de curation</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-text">
+    Une histoire incomplète —<br>comme toute bonne histoire.
+    <strong>Cliclac · 2025</strong>
+  </div>
+  <div class="footer-sign">Pour usage personnel</div>
+</footer>
+
+</body>
+</html>
